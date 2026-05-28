@@ -4,7 +4,10 @@ set -e
 mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views bootstrap/cache
 chmod -R 775 storage bootstrap/cache
 
-php artisan optimize:clear --no-interaction
+php artisan config:clear --no-interaction
+php artisan route:clear --no-interaction
+php artisan view:clear --no-interaction
+php artisan event:clear --no-interaction
 
 attempt=1
 until php artisan migrate --force --no-interaction; do
@@ -19,5 +22,7 @@ until php artisan migrate --force --no-interaction; do
 done
 
 php artisan db:seed --force --no-interaction
+
+php artisan optimize --no-interaction
 
 exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}"
