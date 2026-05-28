@@ -38,4 +38,13 @@ class TeacherController extends Controller
 
         return redirect()->route('teachers.index')->with('success', 'Teacher account added successfully.');
     }
+
+    public function destroy(UserAccount $teacher)
+    {
+        abort_unless($teacher->role === 'teacher', 404);
+
+        $teacher->delete();
+
+        return redirect()->route('teachers.index')->with('success', 'Teacher account deleted successfully.');
+    }
 }

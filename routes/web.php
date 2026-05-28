@@ -40,7 +40,7 @@ Route::middleware('auth.session')->group(function () {
         Route::get('/students/ajax/list', [StudentController::class, 'ajaxIndex'])->name('students.ajax.index');
         Route::resource('degrees', DegreeController::class);
         Route::resource('students', StudentController::class)->middleware('maintenance');
-        Route::resource('teachers', TeacherController::class)->only(['index', 'create', 'store']);
+        Route::resource('teachers', TeacherController::class)->only(['index', 'create', 'store', 'destroy']);
     });
 });
 

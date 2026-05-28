@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'CSCB Module 6 Lab Activity')</title>
+    <title>@yield('title', 'KBS Project')</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         * {
@@ -3339,7 +3339,7 @@
 <body>
 
     <nav>
-        <span class="nav-brand"><i class="bi bi-command"></i>BDC</span>
+        <span class="nav-brand"><i class="bi bi-command"></i>KBS</span>
 
         @if(session('user_role') === 'admin')
             <a href="{{ route('admin.dashboard') }}">Admin Dashboard</a>

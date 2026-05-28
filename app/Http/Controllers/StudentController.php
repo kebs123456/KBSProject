@@ -93,7 +93,7 @@ class StudentController extends Controller
 
     public function show(Student $student)
     {
-        $student->load('degree');
+        $student->load('degree', 'userAccount');
         return view('students.show', compact('student'));
     }
 
@@ -148,7 +148,16 @@ class StudentController extends Controller
 
     public function destroy(Student $student)
     {
-        $student->delete();
+        DB::transaction(function () use ($student) {
+            $userAccount = $student->userAccount;
+
+            $student->courses()->detach();
+            $student->delete();
+
+            if ($userAccount) {
+                $userAccount->delete();
+            }
+        });
 
         if (request()->ajax()) {
             return response()->json([

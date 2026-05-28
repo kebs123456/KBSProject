@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Degree;
+use App\Models\UserAccount;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -75,5 +76,57 @@ class AdminRecordsManagementTest extends TestCase
             ->get('/teachers')
             ->assertOk()
             ->assertSee('teacher.reyes');
+    }
+
+    public function test_admin_can_delete_students_and_their_login_accounts(): void
+    {
+        $degree = Degree::create(['degree_title' => 'Bachelor of Science in Computer Science']);
+        $account = UserAccount::create([
+            'username' => 'delete.student',
+            'email' => 'delete.student@example.com',
+            'password' => bcrypt('password123'),
+            'role' => 'student',
+            'is_active' => true,
+        ]);
+
+        $student = $account->students()->create([
+            'student_id' => '2026-DEL',
+            'first_name' => 'Delete',
+            'last_name' => 'Student',
+            'address' => 'Manila',
+            'contact_number' => '09123456789',
+            'email' => 'delete.student@example.com',
+            'degree_id' => $degree->id,
+        ]);
+
+        $this
+            ->withSession(['user_account_id' => 1, 'user_role' => 'admin'])
+            ->withHeader('X-Requested-With', 'XMLHttpRequest')
+            ->deleteJson("/students/{$student->id}")
+            ->assertOk()
+            ->assertJson([
+                'message' => 'Student deleted successfully.',
+            ]);
+
+        $this->assertDatabaseMissing('students', ['id' => $student->id]);
+        $this->assertDatabaseMissing('user_accounts', ['id' => $account->id]);
+    }
+
+    public function test_admin_can_delete_teachers(): void
+    {
+        $teacher = UserAccount::create([
+            'username' => 'delete.teacher',
+            'email' => 'delete.teacher@example.com',
+            'password' => bcrypt('password123'),
+            'role' => 'teacher',
+            'is_active' => true,
+        ]);
+
+        $this
+            ->withSession(['user_account_id' => 1, 'user_role' => 'admin'])
+            ->delete(route('teachers.destroy', $teacher))
+            ->assertRedirect(route('teachers.index'));
+
+        $this->assertDatabaseMissing('user_accounts', ['id' => $teacher->id]);
     }
 }

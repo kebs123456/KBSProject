@@ -194,12 +194,8 @@ document.addEventListener('DOMContentLoaded', () => {
             clearMessage();
 
             try {
-                const formData = new FormData();
-                formData.append('_method', 'DELETE');
-
                 const response = await request(`/students/${deleteButton.dataset.id}`, {
-                    method: 'POST',
-                    body: formData,
+                    method: 'DELETE',
                 });
 
                 showMessage('success', response.message);

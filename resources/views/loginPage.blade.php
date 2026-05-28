@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>KBS Login</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         * {
@@ -339,7 +339,7 @@
         <section class="brand-panel">
 
             <div class="brand-copy">
-                <h1>One portal for every school role.</h1>
+                <h1>KBS Portal</h1>
                 <p>Sign in as admin, teacher, or student and continue to the correct workspace automatically.</p>
 
                 <div class="role-strip">
