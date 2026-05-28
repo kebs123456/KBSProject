@@ -15,8 +15,9 @@ class StudentController extends Controller
     public function index()
     {
         $degrees = Degree::all();
+        $students = Student::with('degree')->latest()->get();
 
-        return view('students.index', compact('degrees'));
+        return view('students.index', compact('degrees', 'students'));
     }
 
     public function ajaxIndex()
@@ -47,7 +48,7 @@ class StudentController extends Controller
         // ]);
 
         $validated = $request->validate([
-            // 'student_id' => 'required',
+            'student_id' => 'required|string|max:255|unique:students,student_id',
             'first_name' => 'required|min:2',
             'last_name' => 'required|min:2',
             'address' => 'required',
@@ -57,8 +58,6 @@ class StudentController extends Controller
             'username' =>'required|unique:user_accounts,username',
             'password'=>'required|min:8',
         ]);
-
-        $student = null;
 
         DB::transaction(function () use ($request) {
             $user = UserAccount::create([
@@ -116,7 +115,7 @@ class StudentController extends Controller
         //     'degree_id' => 'required|exists:degrees,id',
         // ]);
         $request->validate([
-            // 'student_id' => 'required',
+            'student_id' => 'required|string|max:255|unique:students,student_id,' . $student->id,
             'first_name' => 'required|min:2',
             'last_name' => 'required|min:2',
             'address' => 'required',

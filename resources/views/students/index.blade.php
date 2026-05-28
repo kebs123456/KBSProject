@@ -100,9 +100,34 @@
                     </tr>
                 </thead>
                 <tbody id="studentsTableBody">
-                    <tr>
-                        <td colspan="8" class="loading-row">Loading students...</td>
-                    </tr>
+                    @forelse($students as $student)
+                        <tr data-id="{{ $student->id }}">
+                            <td>{{ $student->id }}</td>
+                            <td>{{ $student->user_account_id ?? 'No Account' }}</td>
+                            <td>{{ $student->student_id }}</td>
+                            <td>{{ $student->first_name }}</td>
+                            <td>{{ $student->last_name }}</td>
+                            <td>{{ $student->degree->degree_title ?? 'No Degree' }}</td>
+                            <td>{{ $student->email }}</td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-success" href="{{ route('students.show', $student) }}">
+                                        <i class="bi bi-eye"></i>View
+                                    </a>
+                                    <button type="button" class="btn btn-warning edit-student" data-student='@json($student)'>
+                                        <i class="bi bi-pencil-square"></i>Edit
+                                    </button>
+                                    <button type="button" class="btn btn-danger delete-student" data-id="{{ $student->id }}">
+                                        <i class="bi bi-trash"></i>Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="8" class="loading-row">No student records found.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
