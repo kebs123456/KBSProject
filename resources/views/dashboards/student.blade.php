@@ -70,6 +70,18 @@
             font-weight: 800;
         }
 
+        .dashboard-export-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .dashboard-export-actions .btn {
+            min-width: 128px;
+        }
+
         .student-main-grid {
             display: grid;
             grid-template-columns: minmax(0, 1fr) 320px;
@@ -194,6 +206,14 @@
                 <span class="student-eyebrow"><i class="bi bi-mortarboard-fill"></i> Student Dashboard</span>
                 <h1>Academic Profile</h1>
                 <p>View your student information, degree connection, and account status in one focused dashboard.</p>
+                <div class="dashboard-export-actions">
+                    <a class="btn btn-danger" href="{{ route('student.dashboard.export', 'pdf') }}">
+                        <i class="bi bi-file-earmark-pdf"></i>PDF
+                    </a>
+                    <a class="btn btn-success" href="{{ route('student.dashboard.export', 'excel') }}">
+                        <i class="bi bi-file-earmark-spreadsheet"></i>Excel
+                    </a>
+                </div>
             </div>
 
             <aside class="student-status-card">

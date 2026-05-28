@@ -7,6 +7,7 @@ use App\Http\Controllers\PagesController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\DashboardExportController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -22,13 +23,20 @@ Route::middleware('auth.session')->group(function () {
     Route::get('/student/dashboard', [DashboardController::class, 'student'])
         ->middleware('role:student')
         ->name('student.dashboard');
+    Route::get('/student/dashboard/export/{format}', [DashboardExportController::class, 'student'])
+        ->middleware('role:student')
+        ->name('student.dashboard.export');
 
     Route::get('/teacher/dashboard', [DashboardController::class, 'teacher'])
         ->middleware('role:teacher')
         ->name('teacher.dashboard');
+    Route::get('/teacher/dashboard/export/{format}', [DashboardExportController::class, 'teacher'])
+        ->middleware('role:teacher')
+        ->name('teacher.dashboard.export');
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
+        Route::get('/admin/dashboard/export/{format}', [DashboardExportController::class, 'admin'])->name('admin.dashboard.export');
         Route::get('/students/ajax/list', [StudentController::class, 'ajaxIndex'])->name('students.ajax.index');
         Route::resource('degrees', DegreeController::class);
         Route::resource('students', StudentController::class)->middleware('maintenance');

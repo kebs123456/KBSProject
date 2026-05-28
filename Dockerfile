@@ -7,16 +7,20 @@ COPY resources ./resources
 
 RUN npm install && npm run build
 
-FROM php:8.4-fpm
+FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y \
     git \
     unzip \
     curl \
+    libonig-dev \
+    libxml2-dev \
     libzip-dev \
     zip \
     libpng-dev \
-    && docker-php-ext-install pdo pdo_mysql zip
+    && docker-php-ext-install pdo pdo_mysql zip mbstring dom \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
@@ -31,8 +35,11 @@ COPY --from=assets /app/public/build ./public/build
 
 RUN composer install --no-dev --optimize-autoloader
 
-RUN chmod -R 777 storage bootstrap/cache database
+COPY docker/start.sh /usr/local/bin/start
+
+RUN chmod +x /usr/local/bin/start \
+    && chmod -R 775 storage bootstrap/cache
 
 EXPOSE 10000
 
-CMD chmod -R 777 storage bootstrap/cache database && php artisan config:clear && php artisan cache:clear && php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
+CMD ["start"]

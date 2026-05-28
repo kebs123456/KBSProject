@@ -76,6 +76,18 @@
             font-weight: 800;
         }
 
+        .dashboard-export-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .dashboard-export-actions .btn {
+            min-width: 128px;
+        }
+
         .admin-metrics {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -233,6 +245,14 @@
                 <span class="dash-eyebrow"><i class="bi bi-shield-lock"></i>Admin Workspace</span>
                 <h1>School Records Dashboard</h1>
                 <p>Manage students, teachers, degrees, and role-based access from one clean workspace.</p>
+                <div class="dashboard-export-actions">
+                    <a class="btn btn-danger" href="{{ route('admin.dashboard.export', 'pdf') }}">
+                        <i class="bi bi-file-earmark-pdf"></i>PDF
+                    </a>
+                    <a class="btn btn-success" href="{{ route('admin.dashboard.export', 'excel') }}">
+                        <i class="bi bi-file-earmark-spreadsheet"></i>Excel
+                    </a>
+                </div>
             </div>
 
             <aside class="admin-date-card">

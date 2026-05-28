@@ -57,11 +57,15 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        $adminUsername = env('DEFAULT_ADMIN_USERNAME', 'admin');
+        $adminEmail = env('DEFAULT_ADMIN_EMAIL', 'admin@example.com');
+        $adminPassword = env('DEFAULT_ADMIN_PASSWORD', 'password123');
+
         DB::table('user_accounts')->updateOrInsert(
-            ['username' => 'admin'],
+            ['username' => $adminUsername],
             [
-                'email' => 'admin@example.com',
-                'password' => Hash::make('password123'),
+                'email' => $adminEmail,
+                'password' => Hash::make($adminPassword),
                 'role' => 'admin',
                 'is_active' => 1,
                 'created_at' => now(),
